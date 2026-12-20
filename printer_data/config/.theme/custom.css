@@ -1,0 +1,93 @@
+﻿/* Brand the shell. Mainsail owns the controls, telemetry and state colors. */
+.v-application.theme--dark {
+    --dracars-page: #16111c;
+    --dracars-chrome: #2c1b33;
+    --dracars-panel: #241a2b;
+    --dracars-edge: #614254;
+    --dracars-copper: #e6a680;
+    --dracars-ivory: #fff0dc;
+}
+
+.v-application.theme--dark #content {
+    background-color: var(--dracars-page);
+    background-image:
+        linear-gradient(90deg, #d6a0b20c 1px, transparent 1px),
+        linear-gradient(#d6a0b20c 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
+.v-application.theme--dark .topbar.v-app-bar {
+    background: linear-gradient(105deg, #3a203e, var(--dracars-page) 76%);
+    box-shadow: inset 0 -2px #b96e56;
+}
+
+.v-application.theme--dark .v-navigation-drawer {
+    background: url("./sidebar-mark.svg") center bottom 14px / min(92%, 190px) auto no-repeat,
+        linear-gradient(168deg, #312036, #1c1424 64%, #29182f);
+}
+
+.v-application.theme--dark .v-navigation-drawer__image {
+    opacity: 0;
+}
+
+.v-application.theme--dark #page-container .v-card.panel:not(.farmprinter-panel) {
+    background-color: var(--dracars-panel);
+    border: 1px solid var(--dracars-edge);
+}
+
+.v-application.theme--dark .topbar .v-toolbar__title {
+    color: var(--dracars-ivory);
+    font-weight: 650;
+}
+
+.v-application .topbar .nav-logo:has(#dracars-eye) {
+    display: inline-block !important;
+}
+
+@media (min-width: 720px) {
+    .v-application .topbar .v-toolbar__title::after {
+        content: "Dracars Designs";
+        display: block;
+        font-size: 10px;
+        font-weight: 650;
+        letter-spacing: .16em;
+        line-height: 1.2;
+        text-transform: uppercase;
+    }
+
+    .v-application.theme--dark .topbar .v-toolbar__title::after {
+        color: var(--dracars-copper);
+    }
+}
+
+@media (max-width: 650px) {
+    .v-application.theme--dark #page-container:has(.status-panel)::before {
+        content: "Dracars Designs";
+        display: flex;
+        align-items: center;
+        min-height: 49px;
+        box-sizing: border-box;
+        margin-bottom: 12px;
+        padding: 0 62px 0 14px;
+        border: 1px solid #855b63;
+        border-radius: 6px;
+        background: url("./sidebar-logo.svg") right 10px center / 34px no-repeat,
+            repeating-linear-gradient(135deg, #dba38a12 0 1px, transparent 1px 11px),
+            linear-gradient(100deg, #4b284a, #2a1a32);
+        color: var(--dracars-ivory);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: .17em;
+        text-transform: uppercase;
+    }
+}
+/* The printer-specific favicon is also the secondary badge in the title. */
+.v-application .topbar .v-toolbar__title::before {
+    content: "";
+    display: inline-block;
+    width: 21px;
+    height: 21px;
+    margin-inline-end: 6px;
+    background: url("./favicon-32x32.svg") center / contain no-repeat;
+    vertical-align: -3px;
+}
